@@ -12,6 +12,9 @@ export const VERDICT_TEXT: Record<Verdict, string> = {
   fine: 'Fine',
 }
 
+/** Findings mark code with backticks for markdown and the page; plain text drops them. */
+const plain = (s: string) => s.replaceAll('`', '')
+
 export function textReport(r: Report): string {
   const c = r.current
   const lines = [
@@ -21,7 +24,7 @@ export function textReport(r: Report): string {
     '',
   ]
   for (const f of c.findings) {
-    lines.push(`[${f.severity}] ${f.title}`, `  ${f.detail}`, `  Fix: ${f.fix}`, '')
+    lines.push(plain(`[${f.severity}] ${f.title}`), plain(`  ${f.detail}`), plain(`  Fix: ${f.fix}`), '')
   }
   if (r.fix) {
     lines.push('Suggested schedule:')

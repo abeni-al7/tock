@@ -121,6 +121,7 @@ export function Roll(p: Props) {
                   <title>{runTitle(j, r, p.tz)}</title>
                   <rect x={x0} y={top} width={w} height={ROW - 14} rx={1.5} />
                   {ringed && <rect x={x0 - 3} y={top - 4} width={w + 6} height={ROW - 6} rx={3} className="pencil-ring" />}
+                  {r.dst?.effect === 'once' && <rect x={x0 - 3} y={top - 4} width={w + 6} height={ROW - 6} rx={3} className="ink-ring" />}
                   {r.replaced && r.end < p.to && <path d={`M${x(r.end)} ${top - 5} v${ROW - 4}`} className="pencil-cut" />}
                 </g>
               )
@@ -149,6 +150,7 @@ export function Roll(p: Props) {
           <g className="axis">
             {ticks
               .filter((t) => t.major)
+              .filter((_, k) => k % (p.scale < 30 ? 3 : p.scale < 48 ? 2 : 1) === 0)
               .map((t) => (
                 <text key={t.t} x={x(t.t) + 4} y={18}>
                   {t.text}

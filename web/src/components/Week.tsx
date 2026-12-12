@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { clock, dayDate, wallAt, type Plan, type Report } from '@tock/core'
 import { DAY, HOUR, dayEdges, dayStats } from '../lib/view.ts'
 import { Roll } from './Roll.tsx'
@@ -28,6 +28,20 @@ function MiniDay({ plan, from, to, lanes }: { plan: Plan; from: number; to: numb
   )
 }
 
+const MIN_SCALE = 26
+
+function useWidth(ref: React.RefObject<HTMLDivElement | null>): number {
+  const [w, setW] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setW(Math.round(e!.contentRect.width)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [ref])
+  return w
+}
+
 export function Week(p: Props) {
   const r = p.report
   const edges = useMemo(() => dayEdges(r), [r])
@@ -37,6 +51,11 @@ export function Week(p: Props) {
   const to = edges[p.day + 1]!
   const hours = Math.round((to - from) / HOUR)
   const s = stats[p.day]!
+  const box = useRef<HTMLDivElement>(null)
+  const width = useWidth(box)
+  // Fit the whole day when there is room; below the floor a 5-minute slot gets too thin, so the roll scrolls.
+  const lanesCol = width < 600 ? 112 : 148
+  const scale = width ? Math.max(MIN_SCALE, Math.min(64, Math.floor((width - lanesCol - 2 - 42) / hours))) : 64
 
   return (
     <section className="panel roll-panel" aria-labelledby="roll-h" id="roll">
@@ -69,6 +88,8 @@ export function Week(p: Props) {
         {s.peak > 1 ? `, ${s.peak} of them at ${clock(wallAt(s.peakAt, r.tz))}` : ''}. Each lane is a job and each slot a run, as long as it lasts.{' '}
         {p.which === 'fix' ? 'Blue slots are the suggested schedule; the original holes stay faint underneath.' : 'Red pencil circles a minute where four or more jobs start and rings a run that overlaps its own last run or the clock change moves.'}
       </p>
+      <div ref={box} className="roll-fit" />
+      {width > 0 && hours * scale + 42 > width - lanesCol - 2 && <p className="roll-hint">Scroll the roll sideways for the rest of the day.</p>}
       <Roll
         jobs={r.parsed.jobs}
         lanes={lanes}
@@ -77,7 +98,7 @@ export function Week(p: Props) {
         tz={r.tz}
         from={from}
         to={to}
-        scale={64}
+        scale={scale}
         pencil={p.which === 'fix' ? 'blue' : 'red'}
         chordAt={PILEUP_AT}
         lit={p.lit}

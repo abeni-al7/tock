@@ -31,7 +31,7 @@ export function JobList({ report, plan, showFix, takes, onTakes, onLane }: Props
                 </th>
                 <th scope="col">Job</th>
                 <th scope="col">Takes</th>
-                <th scope="col" className="num">
+                <th scope="col" className="num col-runs">
                   Runs a week
                 </th>
               </tr>
@@ -51,6 +51,7 @@ export function JobList({ report, plan, showFix, takes, onTakes, onLane }: Props
                       <span className="meta">
                         {SHORT[j.runner]}, {j.tz}
                         {j.policy !== 'Allow' ? `, ${j.policy === 'Forbid' ? 'skips if busy' : 'replaces if busy'}` : ''}
+                        <span className="only-narrow">, {runsPerWeek(plan, i)} runs a week</span>
                       </span>
                     </td>
                     <td>
@@ -69,7 +70,7 @@ export function JobList({ report, plan, showFix, takes, onTakes, onLane }: Props
                         <span aria-hidden="true">min</span>
                       </label>
                     </td>
-                    <td className="num mono">{runsPerWeek(plan, i)}</td>
+                    <td className="num mono col-runs">{runsPerWeek(plan, i)}</td>
                   </tr>
                 )
               })}

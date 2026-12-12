@@ -39,7 +39,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -164,7 +164,7 @@ a {
   background: var(--paper-3);
   color: var(--ink);
   border: 1px solid var(--rule);
-  box-shadow: 0 10px 28px rgb(31 26 23 / 0.22);
+  border-top: 2px solid var(--brass);
 }
 
 .menu button {
@@ -405,6 +405,7 @@ a {
 
 .sched {
   display: block;
+  white-space: nowrap;
   font-size: 0.8125rem;
 }
 
@@ -509,6 +510,10 @@ a {
   font: 600 1rem/1.35 var(--mono);
 }
 
+.verdict-cells dd.is-prose {
+  font: 500 0.9375rem/1.35 var(--sans);
+}
+
 .verdict-cells dd.is-red {
   color: var(--red);
 }
@@ -603,7 +608,7 @@ a {
 
 .roll {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   border: 1px solid var(--rule);
   background: var(--paper);
 }
@@ -646,7 +651,22 @@ a {
 .roll-scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-color: var(--rule) var(--paper-2);
+  scrollbar-color: var(--ink-2) var(--paper-2);
+}
+
+.roll-hint {
+  margin: 0 0 var(--s-2);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+.only-narrow {
+  display: none;
+}
+
+.finding code,
+.finding-fix code {
+  font-size: 0.875em;
 }
 
 .roll-svg {
@@ -695,6 +715,13 @@ a {
   fill: none;
   stroke: var(--red);
   stroke-width: 1.5;
+}
+
+.ink-ring {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
 }
 
 .pencil-held {
@@ -821,21 +848,26 @@ a {
   list-style: none;
 }
 
+.findings {
+  gap: 0;
+}
+
 .finding {
   display: grid;
   gap: var(--s-2);
-  padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--rule-2);
-  background: var(--paper);
-  transition: border-color 300ms var(--ease);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--rule-2);
+  transition: background-color 300ms var(--ease);
 }
 
-.finding.is-problem {
-  border-color: var(--red);
+.finding:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .finding.is-lit {
-  box-shadow: inset 0 0 0 2px var(--brass);
+  background: var(--brass-tint);
+  box-shadow: 0 0 0 var(--s-2) var(--brass-tint);
 }
 
 .finding-head {
@@ -911,6 +943,7 @@ a {
   color: var(--ink-2);
 }
 
+.change-table td.name,
 .change-table td.mono {
   white-space: nowrap;
 }
@@ -1160,6 +1193,14 @@ a {
 
   .roll {
     grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .col-runs {
+    display: none;
+  }
+
+  .only-narrow {
+    display: inline;
   }
 
   .lane-name {

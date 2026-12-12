@@ -88,17 +88,17 @@ export function findings(c: Context): Finding[] {
 
   jobs.forEach((j, i) => {
     if (neverRuns(j.cron)) {
-      out.push({ id: `never-${i}`, severity: 'broken', title: `${j.name} never runs`, detail: `${j.schedule} asks for a day that its months do not have.`, jobs: [i], at: [], fix: 'Pick a day all its months have. For the last day of a month, run daily and check the date in the command: [ "$(date -d tomorrow +%d)" = 01 ] && run.' })
+      out.push({ id: `never-${i}`, severity: 'broken', title: `${j.name} never runs`, detail: `\`${j.schedule}\` asks for a day that its months do not have.`, jobs: [i], at: [], fix: 'Pick a day all its months have. For the last day of a month, run daily and check the date in the command: `[ "$(date -d tomorrow +%d)" = 01 ] && run`.' })
     } else if (leapOnly(j.cron)) {
-      out.push({ id: `leap-${i}`, severity: 'surprise', title: `${j.name} runs only in leap years`, detail: `${j.schedule} matches 29 February only, so it runs once every four years.`, jobs: [i], at: [], fix: 'Pick a day every February has, or say in the name that this is intended.' })
+      out.push({ id: `leap-${i}`, severity: 'surprise', title: `${j.name} runs only in leap years`, detail: `\`${j.schedule}\` matches 29 February only, so it runs once every four years.`, jobs: [i], at: [], fix: 'Pick a day every February has, or say in the name that this is intended.' })
     }
     if (everyMinuteOfHour(j.cron)) {
       const hours = j.cron.hour.values.length
-      out.push({ id: `every-minute-${i}`, severity: 'surprise', title: `${j.name} runs 60 times in its hour`, detail: `${j.schedule} has “*” in the minute, so it runs every minute from ${String(j.cron.hour.values[0]).padStart(2, '0')}:00 to :59${hours > 1 ? ` in each of ${hours} hours` : ''}, not once.`, jobs: [i], at: [], fix: `Set the minute: 0 ${j.cron.hour.text} ${j.cron.dom.text} ${j.cron.month.text} ${j.cron.dow.text}.` })
+      out.push({ id: `every-minute-${i}`, severity: 'surprise', title: `${j.name} runs 60 times in its hour`, detail: `\`${j.schedule}\` has \`*\` in the minute, so it runs every minute from \`${String(j.cron.hour.values[0]).padStart(2, '0')}:00\` to \`:59\`${hours > 1 ? ` in each of ${hours} hours` : ''}, not once.`, jobs: [i], at: [], fix: `Set the minute: \`0 ${j.cron.hour.text} ${j.cron.dom.text} ${j.cron.month.text} ${j.cron.dow.text}\`.` })
     }
     if (daysOred(j.cron)) {
       const days = j.cron.dow.values.map((d) => WEEKDAYS[d]).join(', ')
-      out.push({ id: `or-days-${i}`, severity: 'surprise', title: `${j.name} runs on either day, not both`, detail: `${j.schedule} sets both the day of the month and the day of the week. Cron runs it when either matches: on day ${j.cron.dom.text} of every month and also on every ${days}, not only when they coincide.`, jobs: [i], at: [], fix: 'Schedule on one field and check the other in the command, e.g. [ "$(date +%u)" = 1 ] && run.' })
+      out.push({ id: `or-days-${i}`, severity: 'surprise', title: `${j.name} runs on either day, not both`, detail: `\`${j.schedule}\` sets both the day of the month and the day of the week. Cron runs it when either matches: on day \`${j.cron.dom.text}\` of every month and also on every ${days}, not only when they coincide.`, jobs: [i], at: [], fix: 'Schedule on one field and check the other in the command, e.g. `[ "$(date +%u)" = 1 ] && run`.' })
     }
     if (j.runner === 'github' && j.cron.minute.values.includes(0)) {
       out.push({ id: `github-hour-${i}`, severity: 'surprise', title: `${j.name} is due at the top of the hour on GitHub`, detail: 'GitHub delays scheduled workflows at busy times, the start of every hour most of all, and may drop queued runs under heavy load.', jobs: [i], at: [], fix: 'Move it to a minute other than 0, as the suggested schedule does.' })
@@ -115,11 +115,11 @@ export function findings(c: Context): Finding[] {
       const day = dayDate(r.due)
       const due = clock(r.due)
       if (r.dst!.effect === 'skipped') {
-        out.push({ id: `dst-skip-${i}-${v.at}`, severity: 'dst', title: `${j.name} does not run on ${day}`, detail: `In ${j.tz} the clocks jump past ${due} that night. ${RUNNER_NAMES[j.runner]} follows the wall clock, so that run never comes.`, jobs: [i], at: [r.start], fix: `Run it outside the hours the clocks change, or in UTC.` })
+        out.push({ id: `dst-skip-${i}-${v.at}`, severity: 'dst', title: `${j.name} does not run on ${day}`, detail: `In ${j.tz} the clocks jump past \`${due}\` that night. ${RUNNER_NAMES[j.runner]} follows the wall clock, so that run never comes.`, jobs: [i], at: [r.start], fix: `Run it outside the hours the clocks change, or in UTC.` })
       } else if (r.dst!.effect === 'twice') {
-        out.push({ id: `dst-twice-${i}-${v.at}`, severity: 'dst', title: `${j.name} runs twice on ${day}`, detail: `In ${j.tz} the clocks go back and ${due} happens twice that night. ${RUNNER_NAMES[j.runner]} runs it both times, ${minutes(Math.round((rs[1]?.start ?? r.start) - r.start) / 60_000)} apart.`, jobs: [i], at: rs.map((x) => x.start), fix: 'Run it outside the hours the clocks change, or in UTC, or make the job safe to run twice.' })
+        out.push({ id: `dst-twice-${i}-${v.at}`, severity: 'dst', title: `${j.name} runs twice on ${day}`, detail: `In ${j.tz} the clocks go back and \`${due}\` happens twice that night. ${RUNNER_NAMES[j.runner]} runs it both times, ${minutes(Math.round((rs[1]?.start ?? r.start) - r.start) / 60_000)} apart.`, jobs: [i], at: rs.map((x) => x.start), fix: 'Run it outside the hours the clocks change, or in UTC, or make the job safe to run twice.' })
       } else if (r.dst!.effect === 'moved') {
-        out.push({ id: `dst-moved-${i}-${v.at}`, severity: 'note', title: `${j.name} runs late on ${day}`, detail: `${due} does not exist in ${j.tz} that night. cron runs it right after the jump, at ${when(r.start, j.tz).slice(-5)}. Other cron implementations may skip it.`, jobs: [i], at: [r.start], fix: 'Fine on Vixie cron and cronie. Move it out of the changing hours if it also runs elsewhere.' })
+        out.push({ id: `dst-moved-${i}-${v.at}`, severity: 'note', title: `${j.name} runs late on ${day}`, detail: `\`${due}\` does not exist in ${j.tz} that night. cron runs it right after the jump, at \`${when(r.start, j.tz).slice(-5)}\`. Other cron implementations may skip it.`, jobs: [i], at: [r.start], fix: 'Fine on Vixie cron and cronie. Move it out of the changing hours if it also runs elsewhere.' })
       }
     }
   }
@@ -132,16 +132,16 @@ export function findings(c: Context): Finding[] {
     const busy = mine.filter((r) => r.skipped === 'busy')
     const replaced = mine.filter((r) => r.replaced)
     if (!stacked.length && !busy.length && !replaced.length) return
-    const policyText = j.runner === 'cron' ? (j.policy === 'Forbid' ? 'flock -n skips' : 'cron starts it anyway, so copies pile up') : `concurrencyPolicy ${j.policy} ${j.policy === 'Allow' ? 'starts it anyway, so copies pile up' : j.policy === 'Forbid' ? 'skips' : 'stops the running one for'} `
+    const policyText = j.runner === 'cron' ? (j.policy === 'Forbid' ? '`flock -n` skips' : 'cron starts it anyway, so copies pile up') : `\`concurrencyPolicy: ${j.policy}\` ${j.policy === 'Allow' ? 'starts it anyway, so copies pile up' : j.policy === 'Forbid' ? 'skips' : 'stops the running one for'} `
     const n = stacked.length || busy.length || replaced.length
     out.push({
       id: `self-overlap-${i}`,
       severity: 'overlap',
       title: stacked.length ? `${j.name} runs over itself` : busy.length ? `${j.name} skips ${plural(busy.length, 'run')} a week` : `${j.name} is stopped before it finishes`,
-      detail: `It takes ${minutes(j.minutes)} but is due every ${minutes(interval(mine))}. ${stacked.length ? `${policyText}: ${plural(n, 'run')} a week start while the last is still going.` : busy.length ? `${j.policy === 'Forbid' && j.runner === 'cron' ? 'flock -n' : 'concurrencyPolicy Forbid'} skips the next run while the last is going.` : `concurrencyPolicy Replace stops ${plural(n, 'run')} a week before it ends, so it may never finish.`}`,
+      detail: `It takes ${minutes(j.minutes)} but is due every ${minutes(interval(mine))}. ${stacked.length ? `${policyText}: ${plural(n, 'run')} a week start while the last is still going.` : busy.length ? `${j.policy === 'Forbid' && j.runner === 'cron' ? '`flock -n`' : '`concurrencyPolicy: Forbid`'} skips the next run while the last is going.` : `\`concurrencyPolicy: Replace\` stops ${plural(n, 'run')} a week before it ends, so it may never finish.`}`,
       jobs: [i],
       at: (stacked.length ? stacked : busy.length ? busy : replaced).map((r) => r.start).slice(0, 20),
-      fix: stacked.length ? (j.runner === 'cron' ? 'Wrap it in flock -n so a run is skipped while one is going, or run it less often.' : 'Set concurrencyPolicy: Forbid, or run it less often.') : 'Run it less often, or make it faster.',
+      fix: stacked.length ? (j.runner === 'cron' ? 'Wrap it in `flock -n` so a run is skipped while one is going, or run it less often.' : 'Set `concurrencyPolicy: Forbid`, or run it less often.') : 'Run it less often, or make it faster.',
     })
   })
 
@@ -151,7 +151,7 @@ export function findings(c: Context): Finding[] {
     out.push({
       id: 'pileup',
       severity: 'pileup',
-      title: `${c.peak.starting} jobs start at ${when(c.peak.startingAt, c.display)}`,
+      title: `${c.peak.starting} jobs start at \`${when(c.peak.startingAt, c.display)}\``,
       detail: `${listNames(names)} all start in the same minute. At the busiest moment ${plural(c.peak.running, 'job')} run at once.`,
       jobs: c.peak.startingJobs,
       at: [c.peak.startingAt],
@@ -161,7 +161,7 @@ export function findings(c: Context): Finding[] {
 
   const unknown = jobs.map((j, i) => (j.minutes === null ? i : -1)).filter((i) => i >= 0)
   if (unknown.length && jobs.length) {
-    out.push({ id: 'durations', severity: 'note', title: `${plural(unknown.length, 'job')} without a run time`, detail: `${listNames(unknown.map(name))} ${unknown.length === 1 ? 'is' : 'are'} drawn as one minute, so overlaps involving ${unknown.length === 1 ? 'it' : 'them'} are not counted.`, jobs: unknown, at: [], fix: 'Type a run time in the job list, or add “# takes: 20m” above the line (tock/takes for a CronJob annotation).' })
+    out.push({ id: 'durations', severity: 'note', title: `${plural(unknown.length, 'job')} without a run time`, detail: `${listNames(unknown.map(name))} ${unknown.length === 1 ? 'is' : 'are'} drawn as one minute, so overlaps involving ${unknown.length === 1 ? 'it' : 'them'} are not counted.`, jobs: unknown, at: [], fix: 'Type a run time in the job list, or add `# takes: 20m` above the line (`tock/takes` for a CronJob annotation).' })
   }
 
   return out.sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity))

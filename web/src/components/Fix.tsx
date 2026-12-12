@@ -60,7 +60,7 @@ export function FixPanel({ report, onReplay }: { report: Report; onReplay: () =>
             {fix.changes.map((c) => (
               <tr key={c.job}>
                 <td className="num mono">{lane(c.job)}</td>
-                <td>{report.parsed.jobs[c.job]!.name}</td>
+                <td className="name">{report.parsed.jobs[c.job]!.name}</td>
                 <td className="mono">{c.from}</td>
                 <td className="mono is-blue">{c.to}</td>
                 <td className="why">{c.why}</td>

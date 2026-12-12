@@ -9,6 +9,19 @@ function spliceText(v: DstView): string {
   return v.kind === 'gap' ? `Clocks jump from ${b} to ${clock(after)}: that hour is cut from the roll` : `Clocks go back from ${b} to ${clock(after)}: the hour after it is pasted in twice`
 }
 
+const EFFECT: Record<string, string> = {
+  skipped: 'does not run',
+  moved: 'runs late, right after the jump',
+  twice: 'runs twice',
+  once: 'runs once, as it should',
+}
+
+function effects(plan: Plan, v: DstView): string {
+  const seen = new Map<number, string>()
+  for (const r of v.runs) if (r.dst && !seen.has(r.job)) seen.set(r.job, r.dst.effect)
+  return [...seen].map(([j, e]) => `${plan.jobs[j]!.name} ${EFFECT[e] ?? e}.`).join(' ')
+}
+
 export function ClockChanges({ report, plan, pencil, lit }: { report: Report; plan: Plan; pencil: 'red' | 'blue'; lit: { jobs: number[]; at: number[] } }) {
   if (!plan.dst.length) {
     return (
@@ -38,7 +51,7 @@ export function ClockChanges({ report, plan, pencil, lit }: { report: Report; pl
               {dayDate(wallAt(v.at, v.tz))} in {v.tz}
             </h3>
             <p className="night-note">
-              {spliceText(v)}. {affected.size ? `${affected.size} ${affected.size === 1 ? 'job is' : 'jobs are'} affected` : 'No job here asks for a time inside it'}, on {runners.join(' and ')}.
+              {spliceText(v)}, on {runners.join(' and ')}. {affected.size ? effects(plan, v) : 'No job here asks for a time inside it.'}
             </p>
             <Roll
               jobs={plan.jobs}

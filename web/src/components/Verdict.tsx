@@ -1,3 +1,4 @@
+import { Coded } from './Coded.tsx'
 import { VERDICT_TEXT, clock, dayDate, wallAt, type Finding, type Report, type Severity } from '@tock/core'
 import { lane } from '../lib/view.ts'
 
@@ -36,7 +37,7 @@ export function VerdictBand({ report }: { report: Report }) {
       <dl className="verdict-cells">
         <div>
           <dt>Busiest minute</dt>
-          <dd className={c.peak.starting >= 4 ? 'is-red' : ''}>{c.peak.starting > 1 ? `${c.peak.starting} start, ${dayDate(wallAt(c.peak.startingAt, report.tz)).slice(0, 3)} ${clock(wallAt(c.peak.startingAt, report.tz))}` : 'no two jobs start together'}</dd>
+          <dd className={c.peak.starting > 1 ? (c.peak.starting >= 4 ? 'is-red' : '') : 'is-prose'}>{c.peak.starting > 1 ? `${c.peak.starting} jobs, ${dayDate(wallAt(c.peak.startingAt, report.tz)).slice(0, 3)} ${clock(wallAt(c.peak.startingAt, report.tz))}` : 'no two jobs start together'}</dd>
         </div>
         <div>
           <dt>Most running at once</dt>
@@ -48,7 +49,7 @@ export function VerdictBand({ report }: { report: Report }) {
         </div>
         <div>
           <dt>Clock changes ahead</dt>
-          <dd>{changes.length ? changes.slice(0, 2).join(', ') : 'none in these zones'}</dd>
+          <dd className={changes.length ? '' : 'is-prose'}>{changes.length ? changes.slice(0, 2).join(', ') : 'none in these zones'}</dd>
         </div>
       </dl>
     </section>
@@ -77,9 +78,13 @@ export function Findings({ report, highlight, onShow }: FindingsProps) {
               <div className="finding-head">
                 <span className="finding-n mono">F{i + 1}</span>
                 <span className={`sev sev-${f.severity}`}>{SEVERITY_LABEL[f.severity]}</span>
-                <h3>{f.title}</h3>
+                <h3>
+                  <Coded text={f.title} />
+                </h3>
               </div>
-              <p>{f.detail}</p>
+              <p>
+                <Coded text={f.detail} />
+              </p>
               {f.jobs.length > 0 && (
                 <p className="finding-lanes">
                   <span className="label">Lanes</span>
@@ -91,7 +96,7 @@ export function Findings({ report, highlight, onShow }: FindingsProps) {
                 </p>
               )}
               <p className="finding-fix">
-                <span className="label">Fix</span> {f.fix}
+                <span className="label">Fix</span> <Coded text={f.fix} />
               </p>
               {f.at.length > 0 && (
                 <button type="button" className="link-btn" onClick={() => onShow(f)}>
