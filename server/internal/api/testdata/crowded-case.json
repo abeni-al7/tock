@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "title": "Shop crontab",
+  "tz": "Europe/Berlin",
+  "text": "CRON_TZ=Europe/Berlin\n# name: nightly backup\n# takes: 70m\n30 2 * * * /usr/local/bin/pg-backup.sh --target s3://backups/shop\n# name: order export\n# takes: 25m\n0 * * * * /opt/shop/bin/export-orders\n# name: search reindex\n# takes: 35m\n0 * * * * /opt/shop/bin/reindex --changed-since 1h\n# name: price feed\n# takes: 12m\n0 * * * * /opt/shop/feeds/run.sh google\n# name: stock sync\n# takes: 40m\n*/30 * * * * /opt/shop/bin/sync-stock\n# name: sitemap\n# takes: 8m\n0 0 * * * /opt/shop/bin/sitemap\n# name: weekly report\n# takes: 45m\n0 0 * * 1 /opt/shop/bin/report --weekly\n# name: session cleanup\n# takes: 5m\n0 */6 * * * /opt/shop/bin/cleanup-sessions\n"
+}
