@@ -644,8 +644,12 @@ a {
 }
 
 .lane-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.1;
 }
 
 .roll-scroll {
@@ -671,6 +675,7 @@ a {
 
 .roll-svg {
   display: block;
+  min-width: 100%;
 }
 
 .lane-bg {

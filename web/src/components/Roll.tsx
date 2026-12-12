@@ -30,7 +30,8 @@ interface Props {
 
 const ROW = 28
 const AXIS = 30
-const TOP = 6
+/** Room above the first lane for the chord counts, so they never cover a run. */
+const STRIP = 24
 /** Paper before the first hour, so a chord at the window's start still has room. */
 const LEAD = 30
 
@@ -53,6 +54,8 @@ function runTitle(j: Job, r: Run, tz: string): string {
 export function Roll(p: Props) {
   const width = Math.round(((p.to - p.from) / HOUR) * p.scale) + LEAD + 12
   const x = (t: number) => LEAD + ((t - p.from) / HOUR) * p.scale
+  const big = useMemo(() => chords(p.runs, p.from, p.to, p.chordAt).filter((c) => c.jobs.some((j) => p.lanes.includes(j))), [p.runs, p.from, p.to, p.chordAt, p.lanes])
+  const TOP = big.length ? STRIP : 6
   const y = (job: number) => TOP + p.lanes.indexOf(job) * ROW
   const height = TOP + p.lanes.length * ROW + 4
   const shown = useMemo(() => inRange(p.runs, p.from, p.to).filter((r) => p.lanes.includes(r.job)), [p.runs, p.from, p.to, p.lanes])
@@ -69,7 +72,6 @@ export function Roll(p: Props) {
     }
     return out.filter((h) => h.to > p.from && h.from < p.to && p.lanes.includes(h.job))
   }, [p.runs, p.from, p.to, p.lanes])
-  const big = useMemo(() => chords(p.runs, p.from, p.to, p.chordAt).filter((c) => c.jobs.some((j) => p.lanes.includes(j))), [p.runs, p.from, p.to, p.chordAt, p.lanes])
 
   const ticks: { t: number; text: string; major: boolean }[] = []
   for (let t = Math.ceil(p.from / (HOUR / 2)) * (HOUR / 2); t <= p.to; t += HOUR / 2) {
@@ -91,7 +93,7 @@ export function Roll(p: Props) {
         <svg width={width} height={height + AXIS} role="img" aria-label={p.label} className={`roll-svg pencil-${p.pencil}`}>
           <g transform={`translate(0 ${AXIS})`}>
             {p.lanes.map((i, k) => (
-              <rect key={i} x={0} y={TOP + k * ROW} width={width} height={ROW} className={k % 2 ? 'lane-bg is-alt' : 'lane-bg'} />
+              <rect key={i} x={0} y={TOP + k * ROW} width="100%" height={ROW} className={k % 2 ? 'lane-bg is-alt' : 'lane-bg'} />
             ))}
             {ticks.map((t) => (
               <line key={t.t} x1={x(t.t) + 0.5} x2={x(t.t) + 0.5} y1={0} y2={height} className={t.major ? 'tick is-major' : 'tick'} />
@@ -131,25 +133,31 @@ export function Roll(p: Props) {
                 <title>{`${p.jobs[h.job]!.name}: the last run is still going here`}</title>
               </rect>
             ))}
-            {big.map((c) => {
+            {big.map((c, k) => {
               const ys = c.jobs.filter((j) => p.lanes.includes(j)).map(y)
               const top = Math.min(...ys) + 3
               const bottom = Math.max(...ys) + ROW - 3
+              // When the roll is tight, count only every other chord so the circles stay apart.
+              const counted = k === 0 || x(c.at) - x(big[k - 1]!.at) >= 22 || k % 2 === 0
               return (
                 <g key={c.at} className="chord">
                   <title>{`${c.jobs.length} jobs start at ${clock(wallAt(c.at, p.tz))}`}</title>
-                  <path d={`M${x(c.at) - 7} ${top} h-4 V${bottom} h4`} />
-                  <circle cx={x(c.at) - 11} cy={top - 12} r={9} />
-                  <text x={x(c.at) - 11} y={top - 8} textAnchor="middle">
-                    {c.jobs.length}
-                  </text>
+                  <path d={`M${x(c.at) - 7} ${STRIP / 2 + (counted ? 9 : 0)} V${top} h-4 V${bottom} h4`} />
+                  {counted && (
+                    <>
+                      <circle cx={x(c.at) - 7} cy={STRIP / 2 - 1} r={9} />
+                      <text x={x(c.at) - 7} y={STRIP / 2 + 3} textAnchor="middle">
+                        {c.jobs.length}
+                      </text>
+                    </>
+                  )}
                 </g>
               )
             })}
           </g>
           <g className="axis">
             {ticks
-              .filter((t) => t.major)
+              .filter((t) => t.major && x(t.t) + 40 <= width)
               .filter((_, k) => k % (p.scale < 30 ? 3 : p.scale < 48 ? 2 : 1) === 0)
               .map((t) => (
                 <text key={t.t} x={x(t.t) + 4} y={18}>
