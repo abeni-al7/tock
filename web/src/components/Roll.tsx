@@ -80,7 +80,7 @@ export function Roll(p: Props) {
   }
 
   return (
-    <div className="roll" style={{ ['--roll-h' as string]: `${height}px` }}>
+    <div className="roll">
       <ol className="roll-lanes" aria-hidden="true" style={{ paddingTop: AXIS + TOP }}>
         {p.lanes.map((i) => (
           <li key={i} className={p.lit.jobs.includes(i) ? 'is-lit' : ''}>

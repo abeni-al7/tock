@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T16:55:59+00:00",
+  "title": "Design System: Tock",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Roll Paper",
+        "canonical": "#f3ead3",
+        "tonalRamp": [
+          "#0e0b05",
+          "#29251a",
+          "#474234",
+          "#68614f",
+          "#8a826d",
+          "#aca592",
+          "#cfc9b9",
+          "#f3eee1"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Margin",
+        "canonical": "#ebdfc0",
+        "tonalRamp": [
+          "#0f0b03",
+          "#2a2516",
+          "#49412e",
+          "#6a6049",
+          "#8c8265",
+          "#aea48b",
+          "#d1c9b3",
+          "#f5eedc"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Fresh Paper",
+        "canonical": "#fbf7ec",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272520",
+          "#44423b",
+          "#646159",
+          "#868278",
+          "#a8a59c",
+          "#ccc9c1",
+          "#f1eee8"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#6b5d45",
+        "tonalRamp": [
+          "#0f0a03",
+          "#2b2417",
+          "#4a4130",
+          "#6c5f4b",
+          "#8f8067",
+          "#b0a38d",
+          "#d3c8b4",
+          "#f7eddd"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Light Rule",
+        "canonical": "#cdbf9c",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2b2413",
+          "#4a412b",
+          "#6b6045",
+          "#8e8160",
+          "#b0a487",
+          "#d3c8af",
+          "#f6eed9"
+        ]
+      },
+      "rule-3": {
+        "role": "neutral",
+        "displayName": "Faint Rule",
+        "canonical": "#e2d6b6",
+        "tonalRamp": [
+          "#0f0b03",
+          "#2a2516",
+          "#49412e",
+          "#6a6148",
+          "#8d8264",
+          "#aea48a",
+          "#d1c9b2",
+          "#f5eedb"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Tracker Ink",
+        "canonical": "#2b211a",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2a241f",
+          "#48403a",
+          "#695f58",
+          "#8c8077",
+          "#aea39b",
+          "#d1c7c0",
+          "#f5ede7"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#594836",
+        "tonalRamp": [
+          "#100a04",
+          "#2c2319",
+          "#4c4033",
+          "#6e5e4e",
+          "#917f6b",
+          "#b3a291",
+          "#d5c6b7",
+          "#f9ecdf"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#6f5f4a",
+        "tonalRamp": [
+          "#100a04",
+          "#2c2318",
+          "#4b4031",
+          "#6d5f4d",
+          "#907f6a",
+          "#b2a28f",
+          "#d4c7b6",
+          "#f8edde"
+        ]
+      },
+      "lacquer": {
+        "role": "primary",
+        "displayName": "Piano Lacquer",
+        "canonical": "#1f1a17",
+        "tonalRamp": [
+          "#0d0b09",
+          "#272422",
+          "#45413e",
+          "#65605d",
+          "#87817d",
+          "#a9a4a0",
+          "#cdc8c5",
+          "#f2edeb"
+        ]
+      },
+      "lacquer-2": {
+        "role": "primary",
+        "displayName": "Worn Lacquer",
+        "canonical": "#342b25",
+        "tonalRamp": [
+          "#0e0a08",
+          "#292420",
+          "#48403c",
+          "#685f59",
+          "#8b8079",
+          "#ada39c",
+          "#d0c7c2",
+          "#f4ede8"
+        ]
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "Brass",
+        "canonical": "#b08d3c",
+        "tonalRamp": [
+          "#150800",
+          "#332200",
+          "#553e00",
+          "#795c12",
+          "#9f7d2b",
+          "#bfa15f",
+          "#e0c68f",
+          "#ffecbe"
+        ]
+      },
+      "brass-text": {
+        "role": "secondary",
+        "displayName": "Brass Lettering",
+        "canonical": "#dcc489",
+        "tonalRamp": [
+          "#120a00",
+          "#2f2304",
+          "#4f4018",
+          "#725f2e",
+          "#968047",
+          "#b7a372",
+          "#d9c89e",
+          "#fcedcb"
+        ]
+      },
+      "brass-tint": {
+        "role": "secondary",
+        "displayName": "Brass Wash",
+        "canonical": "#efdfb0",
+        "tonalRamp": [
+          "#100a00",
+          "#2c240d",
+          "#4b4124",
+          "#6d603c",
+          "#908156",
+          "#b1a47e",
+          "#d4c9a8",
+          "#f8eed3"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Red Pencil",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#250000",
+          "#4d0001",
+          "#791812",
+          "#a83128",
+          "#d84d40",
+          "#f67b6c",
+          "#ffa899",
+          "#ffd4c6"
+        ]
+      },
+      "red-tint": {
+        "role": "tertiary",
+        "displayName": "Red Wash",
+        "canonical": "#f6d9cf",
+        "tonalRamp": [
+          "#110906",
+          "#2e221d",
+          "#4f3e38",
+          "#715c54",
+          "#967c73",
+          "#b79f97",
+          "#d9c4bd",
+          "#fceae4"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Blue Pencil",
+        "canonical": "#1f4f99",
+        "tonalRamp": [
+          "#000925",
+          "#0a234b",
+          "#1f4175",
+          "#3760a2",
+          "#5082d0",
+          "#79a6ec",
+          "#a4cbff",
+          "#cff1ff"
+        ]
+      },
+      "blue-tint": {
+        "role": "tertiary",
+        "displayName": "Blue Wash",
+        "canonical": "#dbe4f1",
+        "tonalRamp": [
+          "#090b0f",
+          "#21252b",
+          "#3d424a",
+          "#5b626b",
+          "#7b838f",
+          "#9ea6b0",
+          "#c3cad3",
+          "#eaeff7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The verdict sentence only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Tock\" in the lacquer bar."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles in the paper-margin strip."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Clock-change nights, Share/Explain tabs, table captions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and leads, 82-90ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Hints, notes, tables, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Verdict cell names, day names; sentence case."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Verdict numbers."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Schedules textarea, run-time inputs."
+      },
+      "axis": {
+        "displayName": "Axis",
+        "purpose": "Roll hour labels, chord counts, lane numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-day",
+        "value": "inset 0 0 0 1px var(--ink)",
+        "purpose": "Doubles the selected day card border; a rule, not elevation."
+      },
+      {
+        "name": "active-tab",
+        "value": "inset 0 -3px 0 var(--ink)",
+        "purpose": "Underline on the active Share/Explain tab."
+      },
+      {
+        "name": "lit-finding",
+        "value": "0 0 0 var(--s-2) var(--brass-tint)",
+        "purpose": "Extends a lit finding's brass wash into its margin; flat, no blur."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--ink); outline-offset: 2px",
+      "purpose": "All focusable elements."
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "state",
+        "value": "160ms",
+        "purpose": "Button background and day border changes."
+      },
+      {
+        "name": "highlight",
+        "value": "300ms",
+        "purpose": "Finding highlight wash."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions off, scroll-behavior auto",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "one-column",
+        "value": "1180px"
+      },
+      {
+        "name": "narrow",
+        "value": "760px"
+      }
+    ],
+    "layout": {
+      "barHeight": "56px",
+      "maxWidth": "1600px",
+      "columns": "4fr 8fr",
+      "laneRow": "28px",
+      "laneMargin": "148px (112px narrow)"
+    }
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action on paper (Copy, Share, Explain).",
+      "html": "<button class=\"ds-btn ds-btn-ink\">Copy the new lines</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:600 1rem/1.5 var(--sans,'Hanken Grotesk',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#2b211a);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-ink{background:var(--ink,#2b211a);color:var(--paper,#f3ead3);}.ds-btn-ink:hover:not(:disabled){background:var(--lacquer-2,#342b25);}"
+    },
+    {
+      "name": "Bar Button",
+      "kind": "button",
+      "refersTo": "button-bar",
+      "description": "Examples, Share and Explain on the lacquer bar: brass outline, paper text.",
+      "html": "<div style=\"background:#1f1a17;padding:8px;display:inline-block\"><button class=\"ds-btn ds-btn-bar\">Examples</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:600 1rem/1.5 var(--sans,'Hanken Grotesk',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#2b211a);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-bar{border-color:var(--brass,#b08d3c);color:var(--paper,#f3ead3);}.ds-btn-bar:hover{background:var(--lacquer-2,#342b25);}.ds-btn-bar:focus-visible{outline-color:var(--paper,#f3ead3);}"
+    },
+    {
+      "name": "Suggestion Button",
+      "kind": "button",
+      "refersTo": "button-suggested",
+      "description": "Blue pencil outline, only for actions about the suggested schedule.",
+      "html": "<button class=\"ds-btn ds-btn-line\">Show the suggestion on the roll</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:600 1rem/1.5 var(--sans,'Hanken Grotesk',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#2b211a);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-line{border-color:var(--blue,#1f4f99);color:var(--blue,#1f4f99);}.ds-btn-line:hover{background:var(--blue-tint,#dbe4f1);}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on paper with a light rule outline.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Clear</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 var(--s-4,16px);border:1px solid transparent;border-radius:0;background:none;font:600 1rem/1.5 var(--sans,'Hanken Grotesk',sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1));}.ds-btn:focus-visible{outline:2px solid var(--ink,#2b211a);outline-offset:2px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed;}.ds-btn-quiet{border-color:var(--rule-2,#cdbf9c);color:var(--ink,#2b211a);}.ds-btn-quiet:hover{background:var(--paper-2,#ebdfc0);}"
+    },
+    {
+      "name": "Schedules Field",
+      "kind": "input",
+      "refersTo": "input-schedules",
+      "description": "Mono textarea for pasted crontabs, CronJobs or workflows, with a line-problem box.",
+      "html": "<label class=\"ds-label\" for=\"ds-sched\">Schedules</label><textarea id=\"ds-sched\" class=\"ds-code\" rows=\"4\">0 0 * * *   /opt/jobs/nightly-backup.sh\n*/30 * * * * /opt/jobs/stock-sync.sh\n0 0 * * 0   /opt/jobs/weekly-report.sh</textarea><ul class=\"ds-problems\"><li><span class=\"ds-mono\">line 4</span>Six fields expected, found five.</li></ul>",
+      "css": ".ds-label{display:block;margin:0 0 4px;font:600 .9375rem var(--sans,'Hanken Grotesk',sans-serif);color:var(--ink,#2b211a);}.ds-code{display:block;width:100%;min-height:120px;padding:8px 12px;border:1px solid var(--rule,#6b5d45);border-radius:0;background:var(--paper-3,#fbf7ec);color:var(--ink,#2b211a);font:400 .8125rem/1.6 var(--mono,'Spline Sans Mono',monospace);white-space:pre;resize:vertical;}.ds-code:focus-visible{outline:2px solid var(--ink,#2b211a);outline-offset:2px;}.ds-problems{margin:12px 0 0;padding:8px 12px;list-style:none;border:1px solid var(--red,#b3261e);background:var(--red-tint,#f6d9cf);color:var(--ink,#2b211a);font:400 .875rem var(--sans,'Hanken Grotesk',sans-serif);}.ds-mono{font-family:var(--mono,'Spline Sans Mono',monospace);color:var(--red,#b3261e);font-weight:600;margin-right:4px;}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Lacquer bar with brass rule, serif wordmark and bar buttons.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-word\">Tock</span><span class=\"ds-tag\">See your scheduled jobs on a real week</span><button class=\"ds-bb\">Examples</button></header>",
+      "css": ".ds-bar{display:flex;align-items:center;gap:24px;min-height:56px;padding:0 24px;background:var(--lacquer,#1f1a17);color:var(--paper,#f3ead3);border-bottom:2px solid var(--brass,#b08d3c);}.ds-word{font:700 1.625rem/1 var(--display,'Old Standard TT',serif);}.ds-tag{color:var(--brass-text,#dcc489);font:400 .9375rem var(--sans,'Hanken Grotesk',sans-serif);}.ds-bb{margin-left:auto;min-height:40px;padding:0 16px;border:1px solid var(--brass,#b08d3c);border-radius:0;background:none;color:var(--paper,#f3ead3);font:600 1rem var(--sans,'Hanken Grotesk',sans-serif);cursor:pointer;}.ds-bb:hover{background:var(--lacquer-2,#342b25);}.ds-bb:focus-visible{outline:2px solid var(--paper,#f3ead3);outline-offset:2px;}"
+    },
+    {
+      "name": "Schedule Switch",
+      "kind": "chip",
+      "refersTo": "segment-on",
+      "description": "Your schedule / Suggested segmented switch; Suggested turns blue when on.",
+      "html": "<div class=\"ds-seg\"><button class=\"is-on\">Your schedule</button><button>Suggested</button></div> <div class=\"ds-seg\"><button>Your schedule</button><button class=\"is-on is-blue\">Suggested</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid var(--rule,#6b5d45);}.ds-seg button{min-height:34px;padding:0 12px;border:0;background:var(--paper-3,#fbf7ec);color:var(--ink,#2b211a);font:600 .875rem var(--sans,'Hanken Grotesk',sans-serif);cursor:pointer;}.ds-seg button+button{border-left:1px solid var(--rule,#6b5d45);}.ds-seg button.is-on{background:var(--ink,#2b211a);color:var(--paper,#f3ead3);}.ds-seg button.is-on.is-blue{background:var(--blue,#1f4f99);}.ds-seg button:focus-visible{outline:2px solid var(--ink,#2b211a);outline-offset:2px;}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Fresh-paper sheet with a ruled title strip in the serif and a mono count.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-pt\">Findings <span class=\"ds-count\">3</span></h2><p>Seven jobs start at Monday 00:00.</p></section>",
+      "css": ".ds-panel{padding:16px 24px 24px;background:var(--paper-3,#fbf7ec);border:1px solid var(--rule,#6b5d45);color:var(--ink,#2b211a);font:400 1rem/1.5 var(--sans,'Hanken Grotesk',sans-serif);}.ds-pt{display:flex;align-items:baseline;gap:8px;margin:-16px -24px 16px;padding:8px 24px;border-bottom:1px solid var(--rule,#6b5d45);background:var(--paper-2,#ebdfc0);font:700 1.1875rem/1.3 var(--display,'Old Standard TT',serif);}.ds-count{font:600 .875rem var(--mono,'Spline Sans Mono',monospace);color:var(--ink-2,#594836);}.ds-panel p{margin:0;}"
+    },
+    {
+      "name": "Finding",
+      "kind": "custom",
+      "refersTo": "severity-problem",
+      "description": "Numbered finding with square severity badge (red fill for problems) and mono lane tags.",
+      "html": "<div class=\"ds-finding\"><div class=\"ds-fh\"><span class=\"ds-fn\">F1</span><span class=\"ds-sev\">Collision</span><strong>Seven jobs start Monday 00:00</strong></div><p><span class=\"ds-lbl\">Lanes</span><span class=\"ds-lane\">01 nightly backup</span> <span class=\"ds-lane\">07 weekly report</span></p></div>",
+      "css": ".ds-finding{display:grid;gap:8px;font:400 .9375rem/1.5 var(--sans,'Hanken Grotesk',sans-serif);color:var(--ink,#2b211a);}.ds-fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;}.ds-fn{font:600 .875rem var(--mono,'Spline Sans Mono',monospace);color:var(--ink-2,#594836);}.ds-sev{padding:1px 8px;border:1px solid var(--red,#b3261e);background:var(--red,#b3261e);color:var(--paper-3,#fbf7ec);font-size:.75rem;font-weight:700;}.ds-finding p{margin:0;}.ds-lbl{margin-right:8px;font-weight:700;}.ds-lane{padding:0 6px;border:1px solid var(--rule-2,#cdbf9c);font:400 .75rem var(--mono,'Spline Sans Mono',monospace);}"
+    },
+    {
+      "name": "Roll Strip",
+      "kind": "custom",
+      "refersTo": "roll",
+      "description": "Signature: numbered lanes with ink holes, a red chord bracket with count, and a blue suggested hole over a ghost of the original.",
+      "html": "<div class=\"ds-roll\"><ol class=\"ds-lanes\"><li><span>01</span> backup</li><li><span>02</span> export</li><li><span>03</span> reindex</li></ol><svg class=\"ds-rsvg\" viewBox=\"0 0 320 84\" width=\"320\" height=\"84\"><rect width=\"320\" height=\"28\" class=\"lb\"/><rect y=\"28\" width=\"320\" height=\"28\" class=\"lb alt\"/><rect y=\"56\" width=\"320\" height=\"28\" class=\"lb\"/><line x1=\"40\" y1=\"0\" x2=\"40\" y2=\"84\" class=\"tk\"/><line x1=\"160\" y1=\"0\" x2=\"160\" y2=\"84\" class=\"tk\"/><rect x=\"40\" y=\"7\" width=\"38\" height=\"14\" rx=\"1.5\" class=\"hole\"/><rect x=\"40\" y=\"35\" width=\"14\" height=\"14\" rx=\"1.5\" class=\"hole\"/><rect x=\"40\" y=\"63\" width=\"20\" height=\"14\" rx=\"1.5\" class=\"ghost\"/><rect x=\"100\" y=\"63\" width=\"20\" height=\"14\" rx=\"1.5\" class=\"blue\"/><path d=\"M34 6 h-4 v72 h4\" class=\"chord\"/><rect x=\"160\" y=\"7\" width=\"60\" height=\"14\" rx=\"1.5\" class=\"hole\"/><rect x=\"200\" y=\"9\" width=\"20\" height=\"10\" class=\"held\"/></svg></div>",
+      "css": ".ds-roll{display:grid;grid-template-columns:110px auto;border:1px solid var(--rule,#6b5d45);background:var(--paper,#f3ead3);width:max-content;}.ds-lanes{margin:0;padding:0;list-style:none;border-right:1px solid var(--rule,#6b5d45);background:var(--paper-2,#ebdfc0);}.ds-lanes li{height:28px;display:flex;align-items:center;gap:8px;padding:0 8px;font:400 .8125rem var(--sans,'Hanken Grotesk',sans-serif);color:var(--ink,#2b211a);}.ds-lanes span{font:600 .75rem var(--mono,'Spline Sans Mono',monospace);color:var(--ink-2,#594836);}.ds-rsvg .lb{fill:var(--paper,#f3ead3);}.ds-rsvg .alt{fill:var(--paper-3,#fbf7ec);}.ds-rsvg .tk{stroke:var(--rule-2,#cdbf9c);stroke-width:1;shape-rendering:crispEdges;}.ds-rsvg .hole{fill:var(--ink,#2b211a);}.ds-rsvg .ghost{fill:none;stroke:var(--ink-3,#6f5f4a);stroke-dasharray:2 2;}.ds-rsvg .blue{fill:var(--blue,#1f4f99);}.ds-rsvg .chord{fill:none;stroke:var(--red,#b3261e);stroke-width:2;}.ds-rsvg .held{fill:var(--red,#b3261e);opacity:.85;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pianola Roll",
+    "overview": "A schedule is music for machines, and Tock reads it the way a roll editor reads a pianola roll: lanes of punched slots on cream paper, wound out of a lacquered piano case with a brass rule. Each job is a lane with a fixed number, each run is a hole as long as the run lasts, and the editor's two pencils carry every judgement. Red pencil marks problems (a chord of starts in one minute, a note held into its own next strike, a splice where the clocks change). Blue pencil draws the suggested schedule over the same roll, with the original holes still visible underneath.\n\nThe surface is dense and flat. Panels are sheets of paper ruled with hairlines, square at every corner, with no shadows or gradients anywhere. Depth comes only from paper tone: the page ground, a lighter sheet for panels, a darker strip for titles and the lane margin. Numbers, times and schedules always sit in tabular monospace; printed titles use a Didone serif the way a roll's label would; everything else is a plain grotesk.\n\nThe build rejects the category default it was set against: a dark Gantt dashboard of coloured bars, or a pastel calendar.",
+    "keyCharacteristics": [
+      "Cream roll paper ground, dark ink holes, a lacquer bar with a 2px brass rule.",
+      "Two pencils with exclusive meanings: red for problems only, blue for the suggestion only.",
+      "One hairline ruling system at 1px in three weights of tan.",
+      "Square corners everywhere outside the roll's drawn marks.",
+      "Tabular figures everywhere; schedules, times and counts in Spline Sans Mono.",
+      "Lane numbers that follow a job through roll, list and findings, and never reshuffle."
+    ],
+    "rules": [
+      {
+        "name": "The Two Pencils Rule",
+        "body": "Red marks a problem and nothing else; blue marks the suggested schedule and nothing else. Red is never used for emphasis, branding or \"danger\" styling of controls; blue is never a link or focus colour. Inside the blue layer a problem that remains is still drawn in red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Is a Rule Rule",
+        "body": "Brass appears as lines, outlines and washes on the lacquer and around highlights. It is not a button fill or a text colour on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words Too Rule",
+        "body": "Every red mark has a word, count or shape with it (a circled number, a severity label, a dashed outline), so no problem is told by colour alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Label Rule",
+        "body": "Old Standard TT is reserved for printed titles: verdict, wordmark, panel titles, night titles, tabs and captions. It is never used for body, buttons or data.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Any time, count, schedule or lane number is set in Spline Sans Mono so columns align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Has No Height Rule",
+        "body": "Nothing floats. Even the examples menu is a paper sheet with a rule border and a brass top edge, not a shadowed popover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep red for problems and blue for the suggested schedule, and nothing else (The Two Pencils Rule).",
+      "Do set every time, count, schedule and lane number in Spline Sans Mono with tabular figures.",
+      "Do give each job one lane number and show it wherever the job appears; keep lane order fixed across every view.",
+      "Do draw the suggestion over the original, with the original holes still visible.",
+      "Do separate with 1px rules (rule, rule-2, rule-3) and paper tone, never with shadows.",
+      "Do pair every red mark with a count, word or shape."
+    ],
+    "donts": [
+      "Don't round corners on boxes, fields, buttons or badges.",
+      "Don't add drop shadows, glows or gradients; depth is paper tone.",
+      "Don't fill with brass or use it as text on paper; it is a rule, an outline and a wash.",
+      "Don't use Old Standard TT for anything but printed titles.",
+      "Don't colour the roll by job; every hole is ink (or blue in the suggestion), and the lane tells you which job."
+    ]
+  }
+}
