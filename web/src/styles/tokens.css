@@ -1,0 +1,41 @@
+:root {
+  /* Roll paper: the ground everything is cut into. */
+  --paper: #f3ead3;
+  --paper-2: #ebdfc0;
+  --paper-3: #fbf7ec;
+  --rule: #6b5d45;
+  --rule-2: #cdbf9c;
+  --rule-3: #e2d6b6;
+
+  /* Ink: the holes show the dark tracker bar behind the paper. */
+  --ink: #2b211a;
+  --ink-2: #594836;
+  --ink-3: #6f5f4a;
+
+  /* The piano: lacquer shell and its brass. */
+  --lacquer: #1f1a17;
+  --lacquer-2: #342b25;
+  --brass: #b08d3c;
+  --brass-text: #dcc489;
+  --brass-tint: #efdfb0;
+
+  /* The roll editor's pencils: red for problems only, blue for the suggestion only. */
+  --red: #b3261e;
+  --red-tint: #f6d9cf;
+  --blue: #1f4f99;
+  --blue-tint: #dbe4f1;
+
+  --display: 'Old Standard TT', 'Bodoni 72', Georgia, serif;
+  --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Spline Sans Mono', ui-monospace, Menlo, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --bar-h: 56px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
